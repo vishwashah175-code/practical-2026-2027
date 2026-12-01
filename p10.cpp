@@ -1,47 +1,50 @@
-//  Two Methods of User-Defined Conversion
-
+// Error Handling in File Operations using Account Class
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Time
+class Account
 {
-    int hours, minutes;
+    int accno;
+    float balance;
 
 public:
-    Time(int m)
+    void getdata()
     {
-        hours = m / 60;
-        minutes = m % 60;
+        cout << "Enter Account Number: ";
+        cin >> accno;
+
+        cout << "Enter Balance: ";
+        cin >> balance;
     }
 
-    operator int()
+    void save()
     {
-        return (hours * 60) + minutes;
-    }
+        ofstream fout("account.txt");
 
-    void display()
-    {
-        cout << hours << " hours " << minutes << " minutes";
+        if(fout.fail())
+        {
+            cout << "File Cannot Be Opened";
+        }
+        else
+        {
+            fout << accno << endl;
+            fout << balance << endl;
+
+            cout << "Data Saved Successfully";
+        }
+
+        fout.close();
     }
 };
 
 int main()
 {
-    int m;
-    Time t(0);
+    Account a;
 
-    cout << "Enter total minutes: ";
-    cin >> m;
-
-    Time t1 = m;
-
-    cout << "Time = ";
-    t1.display();
-
-    int total = t1;
-
-    cout << "\nTotal minutes = " << total;
+    a.getdata();
+    a.save();
 
     return 0;
 }

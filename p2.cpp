@@ -1,40 +1,48 @@
-//  Unary Minus Operator Overloading
-
+//  Formatted Input and Output using Employee Class
 
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
-class Number
+class Employee
 {
-    int num;
+    int id;
+    char name[20];
+    float salary;
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter a number: ";
-        cin >> num;
-    }
+        cout << "Enter Employee ID: ";
+        cin >> id;
 
-    void operator-()
-    {
-        num = -num;
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
     }
 
     void display()
     {
-        cout << "After changing sign: " << num;
+        cout << "\nID";
+        cout << setw(15) << "Name";
+        cout << setw(15) << "Salary";
+
+        cout << endl;
+
+        cout << id;
+        cout << setw(15) << name;
+        cout << setw(15) << salary;
     }
 };
 
 int main()
 {
-    Number n;
+    Employee e;
 
-    n.getData();
-
-    -n;
-
-    n.display();
+    e.getdata();
+    e.display();
 
     return 0;
 }

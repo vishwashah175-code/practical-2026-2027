@@ -1,50 +1,38 @@
-//  Binary Addition Operator Overloading (+)
-
+//  Reading Data from a Text File
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Complex
+class Student
 {
-    int real, imag;
-
 public:
-    void getData()
+    void readfile()
     {
-        cout << "Enter real and imaginary part: ";
-        cin >> real >> imag;
-    }
+        int rollno, marks;
+        char name[20];
 
-    Complex operator+(Complex c)
-    {
-        Complex temp;
+        ifstream fin("student.txt");
 
-        temp.real = real + c.real;
-        temp.imag = imag + c.imag;
+        fin >> rollno;
+        fin >> name;
+        fin >> marks;
 
-        return temp;
-    }
+        cout << "\nStudent Details";
 
-    void display()
-    {
-        cout << real << " + " << imag << "i";
+        cout << "\nRoll No: " << rollno;
+        cout << "\nName: " << name;
+        cout << "\nMarks: " << marks;
+
+        fin.close();
     }
 };
 
 int main()
 {
-    Complex c1, c2, c3;
+    Student s;
 
-    cout << "Enter first complex number:\n";
-    c1.getData();
-
-    cout << "Enter second complex number:\n";
-    c2.getData();
-
-    c3 = c1 + c2;
-
-    cout << "Addition = ";
-    c3.display();
+    s.readfile();
 
     return 0;
 }

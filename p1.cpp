@@ -1,35 +1,48 @@
-//  Function Overloading – Calculator
-
+//  Formatted Output using setw(), setprecision() and fixed
 
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
-class Calculator
+class Student
 {
+    int rollno;
+    char name[20];
+    float percentage;
+
 public:
-    int add(int a, int b)
+    void getdata()
     {
-        return a + b;
+        cout << "Enter Roll No: ";
+        cin >> rollno;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Percentage: ";
+        cin >> percentage;
     }
 
-    int add(int a, int b, int c)
+    void display()
     {
-        return a + b + c;
-    }
+        cout << setw(15) << "Roll No";
+        cout << setw(15) << "Name";
+        cout << setw(15) << "Percentage";
 
-    float add(float a, float b)
-    {
-        return a + b;
+        cout << endl;
+
+        cout << setw(15) << rollno;
+        cout << setw(15) << name;
+        cout << setw(15) << fixed << setprecision(2) << percentage;
     }
 };
 
 int main()
 {
-    Calculator c;
+    Student s;
 
-    cout << "Addition of two integers: " << c.add(10, 20);
-    cout << "\nAddition of three integers: " << c.add(10, 20, 30);
-    cout << "\nAddition of two float numbers: " << c.add(2.5f, 3.5f);
+    s.getdata();
+    s.display();
 
     return 0;
 }

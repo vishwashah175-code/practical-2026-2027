@@ -1,44 +1,57 @@
-//  Equality Operator Overloading (==)
+//  Binary File Operations using Employee Class
 
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Student
+class Employee
 {
-    int roll;
+    int id;
+    char name[20];
+    float salary;
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter roll number: ";
-        cin >> roll;
+        cout << "Enter Employee ID: ";
+        cin >> id;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
     }
 
-    bool operator==(Student s)
+    void display()
     {
-        return roll == s.roll;
+        cout << "\nEmployee ID: " << id;
+        cout << "\nName: " << name;
+        cout << "\nSalary: " << salary;
     }
 };
 
 int main()
 {
-    Student s1, s2;
+    Employee e;
 
-    cout << "Enter first student roll number:\n";
-    s1.getData();
+    e.getdata();
 
-    cout << "Enter second student roll number:\n";
-    s2.getData();
+    ofstream fout("employee.dat", ios::binary);
 
-    if (s1 == s2)
-    {
-        cout << "Both students have same roll number.";
-    }
-    else
-    {
-        cout << "Roll numbers are different.";
-    }
+    fout.write((char*)&e, sizeof(e));
+
+    fout.close();
+
+    ifstream fin("employee.dat", ios::binary);
+
+    fin.read((char*)&e, sizeof(e));
+
+    cout << "\nEmployee Details:";
+    e.display();
+
+    fin.close();
 
     return 0;
 }

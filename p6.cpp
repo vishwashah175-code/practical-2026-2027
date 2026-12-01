@@ -1,52 +1,65 @@
-//  Friend Function – Operator Overloading (*)
-
+//  Text File and Binary File using Student Class
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Complex
+class Student
 {
-    int real, imag;
-
 public:
-    void getData()
-    {
-        cout << "Enter real and imaginary part: ";
-        cin >> real >> imag;
-    }
+    int rollno;
+    char name[30];
+    float marks;
 
-    friend Complex operator*(Complex c1, Complex c2);
+    void getdata()
+    {
+        cout << "Enter Roll Number: ";
+        cin >> rollno;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
 
     void display()
     {
-        cout << real << " + " << imag << "i";
+        cout << "Roll Number: " << rollno << endl;
+        cout << "Name: " << name << endl;
+        cout << "Marks: " << marks << endl;
     }
 };
 
-Complex operator*(Complex c1, Complex c2)
-{
-    Complex temp;
-
-    temp.real = (c1.real * c2.real) - (c1.imag * c2.imag);
-    temp.imag = (c1.real * c2.imag) + (c1.imag * c2.real);
-
-    return temp;
-}
-
 int main()
 {
-    Complex c1, c2, c3;
+    Student s, t;
 
-    cout << "Enter first complex number:\n";
-    c1.getData();
+    s.getdata();
 
-    cout << "Enter second complex number:\n";
-    c2.getData();
+    ofstream fout("student.txt");
+    fout << s.rollno << endl;
+    fout << s.name << endl;
+    fout << s.marks << endl;
+    fout.close();
 
-    c3 = c1 * c2;
+    ofstream bout("student.dat", ios::binary);
+    bout.write((char*)&s, sizeof(s));
+    bout.close();
 
-    cout << "Multiplication = ";
-    c3.display();
+    ifstream fin("student.txt");
+    fin >> t.rollno >> t.name >> t.marks;
+    fin.close();
+
+    cout << "\nText File Details:\n";
+    t.display();
+
+    ifstream bin("student.dat", ios::binary);
+    bin.read((char*)&t, sizeof(t));
+    bin.close();
+
+    cout << "\nBinary File Details:\n";
+    t.display();
 
     return 0;
 }

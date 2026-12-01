@@ -1,36 +1,45 @@
-//  User-Defined Conversion – Distance to Kilometers
-
+//  User-Defined Manipulator using Product Class
 
 #include <iostream>
 using namespace std;
 
-class Distance
+class Product
 {
-    float meter;
+    int id;
+    char name[20];
+    float price;
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter distance in meters: ";
-        cin >> meter;
+        cout << "Enter Product ID: ";
+        cin >> id;
+
+        cout << "Enter Product Name: ";
+        cin >> name;
+
+        cout << "Enter Price: ";
+        cin >> price;
     }
 
-    operator float()
+    void display()
     {
-        return meter / 1000;
+        cout << "\n------------------";
+
+        cout << "\nProduct ID: " << id;
+        cout << "\nProduct Name: " << name;
+        cout << "\nPrice: " << price;
+
+        cout << "\n------------------";
     }
 };
 
 int main()
 {
-    Distance d;
-    float km;
+    Product p;
 
-    d.getData();
-
-    km = d;
-
-    cout << "Distance in kilometers = " << km;
+    p.getdata();
+    p.display();
 
     return 0;
 }

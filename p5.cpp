@@ -1,56 +1,61 @@
-//  Binary Subtraction Operator Overloading (-)
-
+//  Opening and Closing Files using Book Class
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Distance
+class Book
 {
-    int feet, inch;
+    int id;
+    char name[20];
+    float price;
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter feet and inches: ";
-        cin >> feet >> inch;
-    }
+        cout << "Enter Book ID: ";
+        cin >> id;
 
-    Distance operator-(Distance d)
-    {
-        Distance temp;
+        cout << "Enter Book Name: ";
+        cin >> name;
 
-        temp.feet = feet - d.feet;
-        temp.inch = inch - d.inch;
-
-        if (temp.inch < 0)
-        {
-            temp.feet--;
-            temp.inch = temp.inch + 12;
-        }
-
-        return temp;
+        cout << "Enter Price: ";
+        cin >> price;
     }
 
     void display()
     {
-        cout << feet << " feet " << inch << " inches";
+        cout << "\nBook ID: " << id;
+        cout << "\nBook Name: " << name;
+        cout << "\nPrice: " << price;
     }
 };
 
 int main()
 {
-    Distance d1, d2, d3;
+    Book b;
 
-    cout << "Enter first distance:\n";
-    d1.getData();
+    b.getdata();
 
-    cout << "Enter second distance:\n";
-    d2.getData();
+    ofstream fout("book.txt");
 
-    d3 = d1 - d2;
+    fout << "Book Details" << endl;
+    fout << "ID: " << 1 << endl;
 
-    cout << "Subtraction = ";
-    d3.display();
+    fout.close();
+
+    ifstream fin("book.txt");
+
+    char ch;
+
+    cout << "\nFile Data:\n";
+
+    while(fin.get(ch))
+    {
+        cout << ch;
+    }
+
+    fin.close();
 
     return 0;
 }

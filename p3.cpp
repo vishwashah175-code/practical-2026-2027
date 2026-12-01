@@ -1,40 +1,48 @@
-//  Unary Increment Operator Overloading (++)
-
+//  Writing Data into a Text File
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Counter
+class Student
 {
-    int count;
+    int rollno;
+    char name[20];
+    int marks;
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter a number: ";
-        cin >> count;
+        cout << "Enter Roll No: ";
+        cin >> rollno;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Marks: ";
+        cin >> marks;
     }
 
-    void operator++()
+    void writefile()
     {
-        count++;
-    }
+        ofstream fout("student.txt");
 
-    void display()
-    {
-        cout << "After increment: " << count;
+        fout << rollno << endl;
+        fout << name << endl;
+        fout << marks << endl;
+
+        fout.close();
+
+        cout << "Data Saved Successfully";
     }
 };
 
 int main()
 {
-    Counter c;
+    Student s;
 
-    c.getData();
-
-    ++c;
-
-    c.display();
+    s.getdata();
+    s.writefile();
 
     return 0;
 }

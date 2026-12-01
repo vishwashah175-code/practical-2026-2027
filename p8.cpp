@@ -1,39 +1,57 @@
-//  User-Defined Conversion – Time to Minutes
-
+//  Random File Access using seekg() and seekp()
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-class Time
+class Student
 {
-    int hours, minutes;
+    int rollno;
+    char name[20];
 
 public:
-    void getData()
+    void getdata()
     {
-        cout << "Enter hours: ";
-        cin >> hours;
+        cout << "Enter Roll No: ";
+        cin >> rollno;
 
-        cout << "Enter minutes: ";
-        cin >> minutes;
+        cout << "Enter Name: ";
+        cin >> name;
     }
 
-    operator int()
+    void display()
     {
-        return (hours * 60) + minutes;
+        cout << "\nRoll No: " << rollno;
+        cout << "\nName: " << name;
     }
 };
 
 int main()
 {
-    Time t;
-    int total;
+    Student s;
 
-    t.getData();
+    fstream file("student.dat",
+    ios::in | ios::out | ios::binary | ios::trunc);
 
-    total = t;
+    for(int i = 0; i < 3; i++)
+    {
+        cout << "\nEnter Student Details:\n";
 
-    cout << "Total minutes = " << total;
+        s.getdata();
+
+        file.seekp(i * sizeof(s));
+
+        file.write((char*)&s, sizeof(s));
+    }
+
+    file.seekg(sizeof(s));
+
+    file.read((char*)&s, sizeof(s));
+
+    cout << "\nSecond Student Details:";
+    s.display();
+
+    file.close();
 
     return 0;
 }
