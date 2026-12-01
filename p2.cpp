@@ -1,26 +1,32 @@
-/*Write a C++ program to input age from user and throw 
-an exception if age is not valid (less than 0 or greater than 120).*/
+//  Using STL Algorithm (search)
 
 #include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 int main()
 {
-    int age;
+    vector<int> v(5);
+    int n;
 
-    cout << "enter age: ";
-    cin >> age;
+    cout << "Enter 5 numbers: ";
 
-    try
+    for(int i = 0; i < 5; i++)
     {
-        if (age < 0 || age > 120)
-            throw age;
-
-        cout << "valid age";
+        cin >> v[i];
     }
-    catch (int x)
+
+    cout << "Enter number to search: ";
+    cin >> n;
+
+    if(find(v.begin(), v.end(), n) != v.end())
     {
-        cout << "invalid age";
+        cout << "Element Found";
+    }
+    else
+    {
+        cout << "Element Not Found";
     }
 
     return 0;

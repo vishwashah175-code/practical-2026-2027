@@ -1,30 +1,32 @@
-//  User-Defined Exception Class
+//  Use of max_element() and min_element()
 
 #include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
-
-class MyException
-{
-};
 
 int main()
 {
-    int age;
+    int n;
+    vector<int> v;
 
-    cout << "Enter age: ";
-    cin >> age;
+    cout << "Enter size: ";
+    cin >> n;
 
-    try
+    cout << "Enter numbers: ";
+
+    for(int i = 0; i < n; i++)
     {
-        if (age < 18)
-            throw MyException();
+        int x;
+        cin >> x;
+        v.push_back(x);
+    }
 
-        cout << "You are eligible";
-    }
-    catch (MyException e)
-    {
-        cout << "You are not eligible";
-    }
+    cout << "Largest Element = "
+         << *max_element(v.begin(), v.end());
+
+    cout << "\nSmallest Element = "
+         << *min_element(v.begin(), v.end());
 
     return 0;
 }

@@ -1,30 +1,29 @@
-/*Write a C++ program to demonstrate basic exception handling 
-using try, throw and catch for division by zero.*/  
+//  Using STL Algorithm (sort)
 
 #include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 int main()
 {
-    int a, b;
+    vector<int> v(10);
 
-    cout << "Enter two numbers: ";
-    cin >> a >> b;
+    cout << "Enter 10 numbers: ";
 
-    try
+    for(int i = 0; i < 10; i++)
     {
-        if(b == 0)
-        {
-            throw b;
-        }
-
-        cout << "Division = " << a / b;
+        cin >> v[i];
     }
-    catch(int x)
+
+    sort(v.begin(), v.end());
+
+    cout << "Sorted List: ";
+
+    for(int i = 0; i < 10; i++)
     {
-        cout << "Cannot divide by zero";
+        cout << v[i] << " ";
     }
 
     return 0;
 }
-

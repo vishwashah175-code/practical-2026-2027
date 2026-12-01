@@ -1,25 +1,28 @@
-//  invalid Input using Exception Handling
+//  Using Iterators to Traverse a Container
 
 #include <iostream>
+#include <vector>
+#include <string>
 using namespace std;
 
 int main()
 {
-    int num;
+    vector<string> v(5);
 
-    cout << "Enter an integer: ";
-    cin >> num;
+    cout << "Enter 5 names: ";
 
-    try
+    for(int i = 0; i < 5; i++)
     {
-        if (cin.fail())
-            throw 1;
-
-        cout << "Number = " << num;
+        cin >> v[i];
     }
-    catch (int x)
+
+    vector<string>::iterator it;
+
+    cout << "Names are: ";
+
+    for(it = v.begin(); it != v.end(); it++)
     {
-        cout << "Invalid input";
+        cout << *it << " ";
     }
 
     return 0;

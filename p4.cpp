@@ -1,36 +1,32 @@
-/*Write a C++ program to demonstrate the use of rethrowing an exception.*/
+//  Count Occurrences using STL Algorithm
 
 #include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 int main()
 {
-    int a;
+    int n, x;
+    vector<int> v;
 
-    cout << "Enter a number: ";
-    cin >> a;
+    cout << "Enter size: ";
+    cin >> n;
 
-    try
+    cout << "Enter numbers: ";
+
+    for(int i = 0; i < n; i++)
     {
-        try
-        {
-            if(a < 0)
-            {
-                throw a;
-            }
+        int a;
+        cin >> a;
+        v.push_back(a);
+    }
 
-            cout << "Positive Number";
-        }
-        catch(int x)
-        {
-            cout << "Exception caught";
-            throw;
-        }
-    }
-    catch(int x)
-    {
-        cout << "\nException rethrown";
-    }
+    cout << "Enter element to count: ";
+    cin >> x;
+
+    cout << "Occurrences = "
+         << count(v.begin(), v.end(), x);
 
     return 0;
 }

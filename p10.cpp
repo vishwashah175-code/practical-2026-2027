@@ -1,30 +1,25 @@
-//  Exception Handling in Functions
+//  Map Container with Iterator
 
 #include <iostream>
+#include <map>
 using namespace std;
-
-void check()
-{
-    int age;
-
-    cout << "Enter age: ";
-    cin >> age;
-
-    if (age < 18)
-        throw age;
-
-    cout << "Eligible";
-}
 
 int main()
 {
-    try
+    map<string, int> m;
+
+    m["Rahul"] = 80;
+    m["Amit"] = 75;
+    m["Neha"] = 90;
+
+    map<string, int>::iterator it;
+
+    cout << "Student Records:\n";
+
+    for(it = m.begin(); it != m.end(); it++)
     {
-        check();
-    }
-    catch (int x)
-    {
-        cout << "Not eligible";
+        cout << "Name: " << it->first;
+        cout << " Marks: " << it->second << endl;
     }
 
     return 0;

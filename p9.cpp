@@ -1,31 +1,32 @@
-//  Nested Try-Catch Blocks
+//  Modify Elements using Iterator
 
 #include <iostream>
+#include <vector>
 using namespace std;
 
 int main()
 {
-    try
+    vector<int> v(5);
+
+    cout << "Enter 5 numbers: ";
+
+    for(int i = 0; i < 5; i++)
     {
-        cout << "Outer try block";
-
-        try
-        {
-            int a = 10, b = 0;
-
-            if (b == 0)
-                throw b;
-
-            cout << a / b;
-        }
-        catch (int x)
-        {
-            cout << "\nInner catch block";
-        }
+        cin >> v[i];
     }
-    catch (...)
+
+    vector<int>::iterator it;
+
+    for(it = v.begin(); it != v.end(); it++)
     {
-        cout << "\nOuter catch block";
+        *it = *it * 2;
+    }
+
+    cout << "Modified Vector: ";
+
+    for(it = v.begin(); it != v.end(); it++)
+    {
+        cout << *it << " ";
     }
 
     return 0;

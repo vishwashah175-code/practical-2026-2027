@@ -1,28 +1,29 @@
-//  File Opening Error using Exception Handling
+//  Swap Elements using STL Algorithm
 
 #include <iostream>
-#include <fstream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 int main()
 {
-    ifstream file;
+    vector<int> v(10);
 
-    file.open("abc.txt");
+    cout << "Enter 10 numbers: ";
 
-    try
+    for(int i = 0; i < 10; i++)
     {
-        if (!file)
-            throw 1;
-
-        cout << "File opened successfully";
-    }
-    catch (int x)
-    {
-        cout << "File opening error";
+        cin >> v[i];
     }
 
-    file.close();
+    swap_ranges(v.begin(), v.begin() + 5, v.begin() + 5);
+
+    cout << "After Swapping: ";
+
+    for(int i = 0; i < 10; i++)
+    {
+        cout << v[i] << " ";
+    }
 
     return 0;
 }
