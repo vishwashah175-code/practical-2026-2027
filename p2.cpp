@@ -1,48 +1,27 @@
-//  Formatted Input and Output using Employee Class
+/*Write a C++ program to input age from user and throw 
+an exception if age is not valid (less than 0 or greater than 120).*/
 
 #include <iostream>
-#include <iomanip>
 using namespace std;
-
-class Employee
-{
-    int id;
-    char name[20];
-    float salary;
-
-public:
-    void getdata()
-    {
-        cout << "Enter Employee ID: ";
-        cin >> id;
-
-        cout << "Enter Name: ";
-        cin >> name;
-
-        cout << "Enter Salary: ";
-        cin >> salary;
-    }
-
-    void display()
-    {
-        cout << "\nID";
-        cout << setw(15) << "Name";
-        cout << setw(15) << "Salary";
-
-        cout << endl;
-
-        cout << id;
-        cout << setw(15) << name;
-        cout << setw(15) << salary;
-    }
-};
 
 int main()
 {
-    Employee e;
+    int age;
 
-    e.getdata();
-    e.display();
+    cout << "enter age: ";
+    cin >> age;
+
+    try
+    {
+        if (age < 0 || age > 120)
+            throw age;
+
+        cout << "valid age";
+    }
+    catch (int x)
+    {
+        cout << "invalid age";
+    }
 
     return 0;
 }

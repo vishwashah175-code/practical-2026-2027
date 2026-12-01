@@ -1,57 +1,28 @@
-//  Binary File Operations using Employee Class
-
+//  File Opening Error using Exception Handling
 
 #include <iostream>
 #include <fstream>
 using namespace std;
 
-class Employee
-{
-    int id;
-    char name[20];
-    float salary;
-
-public:
-    void getdata()
-    {
-        cout << "Enter Employee ID: ";
-        cin >> id;
-
-        cout << "Enter Name: ";
-        cin >> name;
-
-        cout << "Enter Salary: ";
-        cin >> salary;
-    }
-
-    void display()
-    {
-        cout << "\nEmployee ID: " << id;
-        cout << "\nName: " << name;
-        cout << "\nSalary: " << salary;
-    }
-};
-
 int main()
 {
-    Employee e;
+    ifstream file;
 
-    e.getdata();
+    file.open("abc.txt");
 
-    ofstream fout("employee.dat", ios::binary);
+    try
+    {
+        if (!file)
+            throw 1;
 
-    fout.write((char*)&e, sizeof(e));
+        cout << "File opened successfully";
+    }
+    catch (int x)
+    {
+        cout << "File opening error";
+    }
 
-    fout.close();
-
-    ifstream fin("employee.dat", ios::binary);
-
-    fin.read((char*)&e, sizeof(e));
-
-    cout << "\nEmployee Details:";
-    e.display();
-
-    fin.close();
+    file.close();
 
     return 0;
 }

@@ -1,48 +1,58 @@
-//  Writing Data into a Text File
+/*Write a C++ program to handle multiple exceptions using 
+multiple catch blocks (e.g. division by zero, negative input, invalid choice).*/
 
 #include <iostream>
-#include <fstream>
 using namespace std;
-
-class Student
-{
-    int rollno;
-    char name[20];
-    int marks;
-
-public:
-    void getdata()
-    {
-        cout << "Enter Roll No: ";
-        cin >> rollno;
-
-        cout << "Enter Name: ";
-        cin >> name;
-
-        cout << "Enter Marks: ";
-        cin >> marks;
-    }
-
-    void writefile()
-    {
-        ofstream fout("student.txt");
-
-        fout << rollno << endl;
-        fout << name << endl;
-        fout << marks << endl;
-
-        fout.close();
-
-        cout << "Data Saved Successfully";
-    }
-};
 
 int main()
 {
-    Student s;
+    int ch, a, b;
+    float n;
 
-    s.getdata();
-    s.writefile();
+    cout << "1. Division";
+    cout << "\n2. Check Negative Number";
+    cout << "\nEnter choice: ";
+    cin >> ch;
+
+    try
+    {
+        if(ch == 1)
+        {
+            cout << "Enter two numbers: ";
+            cin >> a >> b;
+
+            if(b == 0)
+                throw b;
+
+            cout << "Division = " << a / b;
+        }
+        else if(ch == 2)
+        {
+            cout << "Enter number: ";
+            cin >> n;
+
+            if(n < 0)
+                throw n;
+
+            cout << "Positive Number";
+        }
+        else
+        {
+            throw "Invalid Choice";
+        }
+    }
+    catch(int x)
+    {
+        cout << "Division by zero";
+    }
+    catch(float x)
+    {
+        cout << "Negative Number";
+    }
+    catch(const char *s)
+    {
+        cout << s;
+    }
 
     return 0;
 }

@@ -1,57 +1,26 @@
-//  Random File Access using seekg() and seekp()
+//  invalid Input using Exception Handling
 
 #include <iostream>
-#include <fstream>
 using namespace std;
-
-class Student
-{
-    int rollno;
-    char name[20];
-
-public:
-    void getdata()
-    {
-        cout << "Enter Roll No: ";
-        cin >> rollno;
-
-        cout << "Enter Name: ";
-        cin >> name;
-    }
-
-    void display()
-    {
-        cout << "\nRoll No: " << rollno;
-        cout << "\nName: " << name;
-    }
-};
 
 int main()
 {
-    Student s;
+    int num;
 
-    fstream file("student.dat",
-    ios::in | ios::out | ios::binary | ios::trunc);
+    cout << "Enter an integer: ";
+    cin >> num;
 
-    for(int i = 0; i < 3; i++)
+    try
     {
-        cout << "\nEnter Student Details:\n";
+        if (cin.fail())
+            throw 1;
 
-        s.getdata();
-
-        file.seekp(i * sizeof(s));
-
-        file.write((char*)&s, sizeof(s));
+        cout << "Number = " << num;
     }
-
-    file.seekg(sizeof(s));
-
-    file.read((char*)&s, sizeof(s));
-
-    cout << "\nSecond Student Details:";
-    s.display();
-
-    file.close();
+    catch (int x)
+    {
+        cout << "Invalid input";
+    }
 
     return 0;
 }

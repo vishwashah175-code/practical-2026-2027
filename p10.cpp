@@ -1,50 +1,31 @@
-// Error Handling in File Operations using Account Class
+//  Exception Handling in Functions
 
 #include <iostream>
-#include <fstream>
 using namespace std;
 
-class Account
+void check()
 {
-    int accno;
-    float balance;
+    int age;
 
-public:
-    void getdata()
-    {
-        cout << "Enter Account Number: ";
-        cin >> accno;
+    cout << "Enter age: ";
+    cin >> age;
 
-        cout << "Enter Balance: ";
-        cin >> balance;
-    }
+    if (age < 18)
+        throw age;
 
-    void save()
-    {
-        ofstream fout("account.txt");
-
-        if(fout.fail())
-        {
-            cout << "File Cannot Be Opened";
-        }
-        else
-        {
-            fout << accno << endl;
-            fout << balance << endl;
-
-            cout << "Data Saved Successfully";
-        }
-
-        fout.close();
-    }
-};
+    cout << "Eligible";
+}
 
 int main()
 {
-    Account a;
-
-    a.getdata();
-    a.save();
+    try
+    {
+        check();
+    }
+    catch (int x)
+    {
+        cout << "Not eligible";
+    }
 
     return 0;
 }

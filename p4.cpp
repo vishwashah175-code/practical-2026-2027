@@ -1,38 +1,36 @@
-//  Reading Data from a Text File
+/*Write a C++ program to demonstrate the use of rethrowing an exception.*/
 
 #include <iostream>
-#include <fstream>
 using namespace std;
-
-class Student
-{
-public:
-    void readfile()
-    {
-        int rollno, marks;
-        char name[20];
-
-        ifstream fin("student.txt");
-
-        fin >> rollno;
-        fin >> name;
-        fin >> marks;
-
-        cout << "\nStudent Details";
-
-        cout << "\nRoll No: " << rollno;
-        cout << "\nName: " << name;
-        cout << "\nMarks: " << marks;
-
-        fin.close();
-    }
-};
 
 int main()
 {
-    Student s;
+    int a;
 
-    s.readfile();
+    cout << "Enter a number: ";
+    cin >> a;
+
+    try
+    {
+        try
+        {
+            if(a < 0)
+            {
+                throw a;
+            }
+
+            cout << "Positive Number";
+        }
+        catch(int x)
+        {
+            cout << "Exception caught";
+            throw;
+        }
+    }
+    catch(int x)
+    {
+        cout << "\nException rethrown";
+    }
 
     return 0;
 }
