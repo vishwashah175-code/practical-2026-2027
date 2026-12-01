@@ -1,34 +1,43 @@
-//  Time – Default Constructor
+//  Pointer to Objects – Student
+
 
 
 #include <iostream>
 using namespace std;
 
-class Time
+class Student
 {
-private:
-    int hour, minute, second;
-
 public:
-    Time()
+    int roll;
+    string name;
+
+    void getData()
     {
-        hour = 0;
-        minute = 0;
-        second = 0;
+        cout << "Enter roll number: ";
+        cin >> roll;
+
+        cout << "Enter name: ";
+        cin >> name;
     }
 
     void display()
     {
-        cout << "Time: " << hour << ":"
-             << minute << ":" << second;
+        cout << "Roll Number: " << roll;
+        cout << "\nName: " << name;
     }
 };
 
 int main()
 {
-    Time t;
+    Student *s;
 
-    t.display();
+    s = new Student;
+
+    s->getData();
+
+    s->display();
+
+    delete s;
 
     return 0;
 }

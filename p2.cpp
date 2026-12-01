@@ -1,33 +1,40 @@
-// Circle – Calculate Area
+//  Unary Minus Operator Overloading
 
 
 #include <iostream>
 using namespace std;
 
-class Circle
+class Number
 {
-private:
-    float radius;
+    int num;
 
 public:
     void getData()
     {
-        cout << "Enter radius: ";
-        cin >> radius;
+        cout << "Enter a number: ";
+        cin >> num;
     }
 
-    float area()
+    void operator-()
     {
-        return 3.14 * radius * radius;
+        num = -num;
+    }
+
+    void display()
+    {
+        cout << "After changing sign: " << num;
     }
 };
 
 int main()
 {
-    Circle c;
-    c.getData();
+    Number n;
 
-    cout << "Area of Circle: " << c.area();
+    n.getData();
+
+    -n;
+
+    n.display();
 
     return 0;
 }

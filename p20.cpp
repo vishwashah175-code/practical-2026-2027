@@ -1,37 +1,50 @@
-// Book – Parameterized Constructor
+//  Pure Virtual Functions – Shape, Rectangle and Circle
 
 
 #include <iostream>
 using namespace std;
 
-class Book
+class Shape
 {
-private:
-    int bookID;
-    string title;
-    float price;
-
 public:
-    Book(int id, string t, float p)
-    {
-        bookID = id;
-        title = t;
-        price = p;
-    }
+    virtual void calculateArea() = 0;
+};
 
-    void display()
+class Rectangle : public Shape
+{
+public:
+    void calculateArea()
     {
-        cout << "\nBook ID: " << bookID;
-        cout << "\nBook Title: " << title;
-        cout << "\nBook Price: " << price;
+        int length = 10, width = 5;
+
+        cout << "Area of Rectangle: " << length * width;
+    }
+};
+
+class Circle : public Shape
+{
+public:
+    void calculateArea()
+    {
+        float radius = 5;
+
+        cout << "Area of Circle: " << 3.14 * radius * radius;
     }
 };
 
 int main()
 {
-    Book b(101, "C++ Programming", 450);
+    Shape *ptr;
+    Rectangle r;
+    Circle c;
 
-    b.display();
+    ptr = &r;
+    ptr->calculateArea();
+
+    cout << endl;
+
+    ptr = &c;
+    ptr->calculateArea();
 
     return 0;
 }

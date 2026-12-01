@@ -1,4 +1,4 @@
-// Time – Overload == Operator
+//  Two Methods of User-Defined Conversion
 
 
 #include <iostream>
@@ -6,45 +6,42 @@ using namespace std;
 
 class Time
 {
-private:
-    int hour, minute, second;
+    int hours, minutes;
 
 public:
-    void getData()
+    Time(int m)
     {
-        cout << "Enter Hour: ";
-        cin >> hour;
-
-        cout << "Enter Minute: ";
-        cin >> minute;
-
-        cout << "Enter Second: ";
-        cin >> second;
+        hours = m / 60;
+        minutes = m % 60;
     }
 
-    bool operator==(Time t)
+    operator int()
     {
-        if(hour == t.hour && minute == t.minute && second == t.second)
-            return true;
-        else
-            return false;
+        return (hours * 60) + minutes;
+    }
+
+    void display()
+    {
+        cout << hours << " hours " << minutes << " minutes";
     }
 };
 
 int main()
 {
-    Time t1, t2;
+    int m;
+    Time t(0);
 
-    cout << "Enter First Time:\n";
-    t1.getData();
+    cout << "Enter total minutes: ";
+    cin >> m;
 
-    cout << "Enter Second Time:\n";
-    t2.getData();
+    Time t1 = m;
 
-    if(t1 == t2)
-        cout << "Both Times are Equal";
-    else
-        cout << "Both Times are Not Equal";
+    cout << "Time = ";
+    t1.display();
+
+    int total = t1;
+
+    cout << "\nTotal minutes = " << total;
 
     return 0;
 }

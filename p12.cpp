@@ -1,37 +1,36 @@
-//  Student – Parameterized Constructor
+//  This Pointer – Employee
 
 
 #include <iostream>
 using namespace std;
 
-class Student
+class Employee
 {
-private:
-    int rollNo;
+    int employeeID;
     string name;
-    float marks;
+    float salary;
 
 public:
-    Student(int rollNo, string name, float marks)
+    Employee(int employeeID, string name, float salary)
     {
-        this->rollNo = rollNo;
+        this->employeeID = employeeID;
         this->name = name;
-        this->marks = marks;
+        this->salary = salary;
     }
 
     void display()
     {
-        cout << "\nRoll No: " << rollNo;
+        cout << "Employee ID: " << employeeID;
         cout << "\nName: " << name;
-        cout << "\nMarks: " << marks;
+        cout << "\nSalary: " << salary;
     }
 };
 
 int main()
 {
-    Student s(1, "Rahul", 85);
+    Employee e(101, "Rahul", 25000);
 
-    s.display();
+    e.display();
 
     return 0;
 }

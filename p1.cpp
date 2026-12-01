@@ -1,65 +1,35 @@
-// BankAccount – Deposit and Withdraw
+//  Function Overloading – Calculator
 
 
 #include <iostream>
 using namespace std;
 
-class bankAccount
+class Calculator
 {
-private:
-    int accountNo;
-    float balance;
-
 public:
-    void getData()
+    int add(int a, int b)
     {
-        cout << "enter account number: ";
-        cin >> accountNo;
-
-        cout << "enter balance: ";
-        cin >> balance;
+        return a + b;
     }
 
-    void deposit()
+    int add(int a, int b, int c)
     {
-        float amount;
-        cout << "enter amount to deposit: ";
-        cin >> amount;
-
-        balance = balance + amount;
+        return a + b + c;
     }
 
-    void withdraw()
+    float add(float a, float b)
     {
-        float amount;
-        cout << "enter amount to withdraw: ";
-        cin >> amount;
-
-        if(amount <= balance)
-        {
-            balance = balance - amount;
-        }
-        else
-        {
-            cout << "insufficient balance";
-        }
-    }
-
-    void display()
-    {
-        cout << "\naccount Number: " << accountNo;
-        cout << "\nfinal Balance: " << balance;
+        return a + b;
     }
 };
 
 int main()
 {
-    bankAccount b;
+    Calculator c;
 
-    b.getData();
-    b.deposit();
-    b.withdraw();
-    b.display();
+    cout << "Addition of two integers: " << c.add(10, 20);
+    cout << "\nAddition of three integers: " << c.add(10, 20, 30);
+    cout << "\nAddition of two float numbers: " << c.add(2.5f, 3.5f);
 
     return 0;
 }

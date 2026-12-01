@@ -1,46 +1,49 @@
-//  String – Dynamic Constructor
+//  Runtime Polymorphism – Animal, Dog and Cat
 
 
 #include <iostream>
-#include <cstring>
 using namespace std;
 
-class String
+class Animal
 {
-private:
-    char *str;
-
 public:
-    String(char s[])
+    virtual void sound()
     {
-        int size = strlen(s) + 1;
-
-        str = new char[size];
-
-        strcpy(str, s);
+        cout << "Animal makes sound";
     }
+};
 
-    void display()
+class Dog : public Animal
+{
+public:
+    void sound()
     {
-        cout << "String: " << str;
+        cout << "Dog barks";
     }
+};
 
-    ~String()
+class Cat : public Animal
+{
+public:
+    void sound()
     {
-        delete[] str;
+        cout << "Cat meows";
     }
 };
 
 int main()
 {
-    char s[100];
+    Animal *ptr;
+    Dog d;
+    Cat c;
 
-    cout << "Enter a string: ";
-    cin.getline(s, 100);
+    ptr = &d;
+    ptr->sound();
 
-    String obj(s);
+    cout << endl;
 
-    obj.display();
+    ptr = &c;
+    ptr->sound();
 
     return 0;
 }

@@ -1,38 +1,39 @@
-// Book – Pointers to Members
+//  User-Defined Conversion – Time to Minutes
 
 
 #include <iostream>
 using namespace std;
 
-class Book
+class Time
 {
-public:
-    string title;
-    float price;
+    int hours, minutes;
 
-    void display()
+public:
+    void getData()
     {
-        cout << "Book Title: " << title << endl;
-        cout << "Book Price: " << price << endl;
+        cout << "Enter hours: ";
+        cin >> hours;
+
+        cout << "Enter minutes: ";
+        cin >> minutes;
+    }
+
+    operator int()
+    {
+        return (hours * 60) + minutes;
     }
 };
 
 int main()
 {
-    Book b;
+    Time t;
+    int total;
 
-    b.title = "C++ Programming";
-    b.price = 450;
+    t.getData();
 
-    string Book::*p1 = &Book::title;
-    float Book::*p2 = &Book::price;
+    total = t;
 
-    void (Book::*p3)() = &Book::display;
-
-    cout << "Book Title: " << b.*p1 << endl;
-    cout << "Book Price: " << b.*p2 << endl;
-
-    (b.*p3)();
+    cout << "Total minutes = " << total;
 
     return 0;
 }

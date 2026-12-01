@@ -1,50 +1,38 @@
-//  Student – Copy Constructor
+//  This Pointer – Box
+
 
 
 #include <iostream>
 using namespace std;
 
-class Student
+class Box
 {
-private:
-    int rollNo;
-    string name;
-    float marks;
+    int length, width, height;
 
 public:
-    Student(int r, string n, float m)
+    Box(int length, int width, int height)
     {
-        rollNo = r;
-        name = n;
-        marks = m;
-    }
-
-    Student(const Student &s)
-    {
-        rollNo = s.rollNo;
-        name = s.name;
-        marks = s.marks;
+        this->length = length;
+        this->width = width;
+        this->height = height;
     }
 
     void display()
     {
-        cout << "\nRoll No: " << rollNo;
-        cout << "\nName: " << name;
-        cout << "\nMarks: " << marks;
+        int volume = length * width * height;
+
+        cout << "Length: " << length;
+        cout << "\nWidth: " << width;
+        cout << "\nHeight: " << height;
+        cout << "\nVolume: " << volume;
     }
 };
 
 int main()
 {
-    Student s1(1, "Rahul", 85);
+    Box b(10, 5, 4);
 
-    Student s2(s1);
-
-    cout << "Original Student:";
-    s1.display();
-
-    cout << "\n\nCopied Student:";
-    s2.display();
+    b.display();
 
     return 0;
 }

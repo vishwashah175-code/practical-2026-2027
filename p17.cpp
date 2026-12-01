@@ -1,28 +1,49 @@
-//  Demo – Destructor
+//  Virtual Functions – Vehicle, Car and Bike
 
 
 #include <iostream>
 using namespace std;
 
-class Demo
+class Vehicle
 {
 public:
-    Demo()
+    virtual void showDetails()
     {
-        cout << "Constructor Called" << endl;
+        cout << "This is Vehicle";
     }
+};
 
-    ~Demo()
+class Car : public Vehicle
+{
+public:
+    void showDetails()
     {
-        cout << "Object Destroyed";
+        cout << "This is Car";
+    }
+};
+
+class Bike : public Vehicle
+{
+public:
+    void showDetails()
+    {
+        cout << "This is Bike";
     }
 };
 
 int main()
 {
-    Demo d;
+    Vehicle *ptr;
+    Car c;
+    Bike b;
 
-    cout << "Inside Main Function" << endl;
+    ptr = &c;
+    ptr->showDetails();
+
+    cout << endl;
+
+    ptr = &b;
+    ptr->showDetails();
 
     return 0;
 }

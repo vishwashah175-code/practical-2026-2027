@@ -1,53 +1,50 @@
-// Number – Overload ++ Operator
+//  Binary Addition Operator Overloading (+)
 
 
 #include <iostream>
 using namespace std;
 
-class Number
+class Complex
 {
-private:
-    int num;
+    int real, imag;
 
 public:
-    Number(int n)
+    void getData()
     {
-        num = n;
+        cout << "Enter real and imaginary part: ";
+        cin >> real >> imag;
     }
 
-    Number operator++()
+    Complex operator+(Complex c)
     {
-        ++num;
-        return *this;
-    }
+        Complex temp;
 
-    Number operator++(int)
-    {
-        Number temp = *this;
-        num++;
+        temp.real = real + c.real;
+        temp.imag = imag + c.imag;
+
         return temp;
     }
 
     void display()
     {
-        cout << num << endl;
+        cout << real << " + " << imag << "i";
     }
 };
 
 int main()
 {
-    Number n(5);
+    Complex c1, c2, c3;
 
-    cout << "Original Number: ";
-    n.display();
+    cout << "Enter first complex number:\n";
+    c1.getData();
 
-    ++n;
-    cout << "After Prefix: ";
-    n.display();
+    cout << "Enter second complex number:\n";
+    c2.getData();
 
-    n++;
-    cout << "After Postfix: ";
-    n.display();
+    c3 = c1 + c2;
+
+    cout << "Addition = ";
+    c3.display();
 
     return 0;
 }

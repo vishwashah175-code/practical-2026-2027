@@ -1,43 +1,50 @@
-//  Rectangle – Constructor Overloading
+//  Pointers to Derived Classes – Person and Student
 
 
 #include <iostream>
 using namespace std;
 
-class Rectangle
+class Person
 {
-private:
-    int length, breadth;
-
 public:
-    Rectangle()
+    string name;
+
+    void getPerson()
     {
-        length = 0;
-        breadth = 0;
+        cout << "Enter name: ";
+        cin >> name;
+    }
+};
+
+class Student : public Person
+{
+public:
+    int roll;
+
+    void getStudent()
+    {
+        cout << "Enter roll number: ";
+        cin >> roll;
     }
 
-    Rectangle(int l, int b)
+    void display()
     {
-        length = l;
-        breadth = b;
-    }
-
-    void area()
-    {
-        cout << "Area: " << length * breadth << endl;
+        cout << "Name: " << name;
+        cout << "\nRoll Number: " << roll;
     }
 };
 
 int main()
 {
-    Rectangle r1;
-    Rectangle r2(10, 5);
+    Student s;
+    Student *ptr;
 
-    cout << "Default Constructor:\n";
-    r1.area();
+    ptr = &s;
 
-    cout << "Parameterized Constructor:\n";
-    r2.area();
+    ptr->getPerson();
+    ptr->getStudent();
+
+    ptr->display();
 
     return 0;
 }

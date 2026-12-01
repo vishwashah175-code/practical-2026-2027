@@ -1,35 +1,52 @@
-// Student – Static Data Member
+//  Friend Function – Operator Overloading (*)
 
 
 #include <iostream>
 using namespace std;
 
-class Student
+class Complex
 {
-private:
-    static int count;
+    int real, imag;
 
 public:
-    Student()
+    void getData()
     {
-        count++;
+        cout << "Enter real and imaginary part: ";
+        cin >> real >> imag;
     }
 
-    static void display()
+    friend Complex operator*(Complex c1, Complex c2);
+
+    void display()
     {
-        cout << "Total Students: " << count;
+        cout << real << " + " << imag << "i";
     }
 };
 
-int Student::count = 0;
+Complex operator*(Complex c1, Complex c2)
+{
+    Complex temp;
+
+    temp.real = (c1.real * c2.real) - (c1.imag * c2.imag);
+    temp.imag = (c1.real * c2.imag) + (c1.imag * c2.real);
+
+    return temp;
+}
 
 int main()
 {
-    Student s1;
-    Student s2;
-    Student s3;
+    Complex c1, c2, c3;
 
-    Student::display();
+    cout << "Enter first complex number:\n";
+    c1.getData();
+
+    cout << "Enter second complex number:\n";
+    c2.getData();
+
+    c3 = c1 * c2;
+
+    cout << "Multiplication = ";
+    c3.display();
 
     return 0;
 }

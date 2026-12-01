@@ -1,68 +1,44 @@
-// Matrix – Overload + Operator
+//  Equality Operator Overloading (==)
 
 
 #include <iostream>
 using namespace std;
 
-class Matrix
+class Student
 {
-private:
-    int a[2][2];
+    int roll;
 
 public:
     void getData()
     {
-        for(int i = 0; i < 2; i++)
-        {
-            for(int j = 0; j < 2; j++)
-            {
-                cin >> a[i][j];
-            }
-        }
+        cout << "Enter roll number: ";
+        cin >> roll;
     }
 
-    Matrix operator+(Matrix m)
+    bool operator==(Student s)
     {
-        Matrix temp;
-
-        for(int i = 0; i < 2; i++)
-        {
-            for(int j = 0; j < 2; j++)
-            {
-                temp.a[i][j] = a[i][j] + m.a[i][j];
-            }
-        }
-
-        return temp;
-    }
-
-    void display()
-    {
-        for(int i = 0; i < 2; i++)
-        {
-            for(int j = 0; j < 2; j++)
-            {
-                cout << a[i][j] << " ";
-            }
-            cout << endl;
-        }
+        return roll == s.roll;
     }
 };
 
 int main()
 {
-    Matrix m1, m2, m3;
+    Student s1, s2;
 
-    cout << "Enter First Matrix: ";
-    m1.getData();
+    cout << "Enter first student roll number:\n";
+    s1.getData();
 
-    cout << "Enter Second Matrix: ";
-    m2.getData();
+    cout << "Enter second student roll number:\n";
+    s2.getData();
 
-    m3 = m1 + m2;
-
-    cout << "Addition of Matrix:\n";
-    m3.display();
+    if (s1 == s2)
+    {
+        cout << "Both students have same roll number.";
+    }
+    else
+    {
+        cout << "Roll numbers are different.";
+    }
 
     return 0;
 }

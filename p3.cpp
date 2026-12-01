@@ -1,37 +1,40 @@
-// Employee – Parameterized Constructor
+//  Unary Increment Operator Overloading (++)
 
 
 #include <iostream>
 using namespace std;
 
-class Employee
+class Counter
 {
-private:
-    int id;
-    string name;
-    float salary;
+    int count;
 
 public:
-    Employee(int i, string n, float s)
+    void getData()
     {
-        id = i;
-        name = n;
-        salary = s;
+        cout << "Enter a number: ";
+        cin >> count;
+    }
+
+    void operator++()
+    {
+        count++;
     }
 
     void display()
     {
-        cout << "\nEmployee ID: " << id;
-        cout << "\nEmployee Name: " << name;
-        cout << "\nEmployee Salary: " << salary;
+        cout << "After increment: " << count;
     }
 };
 
 int main()
 {
-    Employee e(101, "Rahul", 25000);
+    Counter c;
 
-    e.display();
+    c.getData();
+
+    ++c;
+
+    c.display();
 
     return 0;
 }

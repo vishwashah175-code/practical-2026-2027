@@ -1,52 +1,36 @@
-// Rectangle – Return Area as Object
+//  User-Defined Conversion – Distance to Kilometers
 
 
 #include <iostream>
 using namespace std;
 
-class Rectangle
+class Distance
 {
-private:
-    int length, breadth;
+    float meter;
 
 public:
-    Rectangle()
-    {
-        length = 0;
-        breadth = 0;
-    }
-
     void getData()
     {
-        cout << "Enter Length: ";
-        cin >> length;
-
-        cout << "Enter Breadth: ";
-        cin >> breadth;
+        cout << "Enter distance in meters: ";
+        cin >> meter;
     }
 
-    Rectangle area()
+    operator float()
     {
-        Rectangle temp;
-        temp.length = length * breadth;
-        return temp;
-    }
-
-    void display()
-    {
-        cout << "Area of Rectangle: " << length;
+        return meter / 1000;
     }
 };
 
 int main()
 {
-    Rectangle r, result;
+    Distance d;
+    float km;
 
-    r.getData();
+    d.getData();
 
-    result = r.area();
+    km = d;
 
-    result.display();
+    cout << "Distance in kilometers = " << km;
 
     return 0;
 }

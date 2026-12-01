@@ -1,82 +1,50 @@
-//  Matrix – Dynamic Memory Allocation
+//  Pointers to Derived Classes – Account and SavingAccount
 
 
 #include <iostream>
 using namespace std;
 
-class Matrix
+class Account
 {
-private:
-    int **a;
-    int rows, cols;
-
 public:
-    Matrix(int r, int c)
+    int accountNo;
+
+    void getAccount()
     {
-        rows = r;
-        cols = c;
-
-        a = new int*[rows];
-
-        for(int i = 0; i < rows; i++)
-        {
-            a[i] = new int[cols];
-        }
+        cout << "Enter account number: ";
+        cin >> accountNo;
     }
+};
 
-    void getData()
+class SavingAccount : public Account
+{
+public:
+    float balance;
+
+    void getBalance()
     {
-        cout << "Enter Matrix Elements:\n";
-
-        for(int i = 0; i < rows; i++)
-        {
-            for(int j = 0; j < cols; j++)
-            {
-                cin >> a[i][j];
-            }
-        }
+        cout << "Enter balance: ";
+        cin >> balance;
     }
 
     void display()
     {
-        cout << "Matrix:\n";
-
-        for(int i = 0; i < rows; i++)
-        {
-            for(int j = 0; j < cols; j++)
-            {
-                cout << a[i][j] << " ";
-            }
-
-            cout << endl;
-        }
-    }
-
-    ~Matrix()
-    {
-        for(int i = 0; i < rows; i++)
-        {
-            delete[] a[i];
-        }
-
-        delete[] a;
+        cout << "Account Number: " << accountNo;
+        cout << "\nBalance: " << balance;
     }
 };
 
 int main()
 {
-    int r, c;
+    SavingAccount s;
+    SavingAccount *ptr;
 
-    cout << "Enter Rows: ";
-    cin >> r;
+    ptr = &s;
 
-    cout << "Enter Columns: ";
-    cin >> c;
+    ptr->getAccount();
+    ptr->getBalance();
 
-    Matrix m(r, c);
-
-    m.getData();
-    m.display();
+    ptr->display();
 
     return 0;
 }

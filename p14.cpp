@@ -1,33 +1,35 @@
-// Complex – Default Arguments
+//  Virtual Functions – Shape and Rectangle
 
 
 #include <iostream>
 using namespace std;
 
-class Complex
+class Shape
 {
-private:
-    int real, imag;
-
 public:
-    Complex(int r = 0, int i = 0)
+    virtual void display()
     {
-        real = r;
-        imag = i;
+        cout << "This is Shape";
     }
+};
 
+class Rectangle : public Shape
+{
+public:
     void display()
     {
-        cout << "Complex Number: "
-             << real << " + " << imag << "i";
+        cout << "This is Rectangle";
     }
 };
 
 int main()
 {
-    Complex c;
+    Shape *ptr;
+    Rectangle r;
 
-    c.display();
+    ptr = &r;
+
+    ptr->display();
 
     return 0;
 }

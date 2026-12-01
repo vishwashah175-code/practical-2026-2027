@@ -1,31 +1,40 @@
-//  BankAccount – Constructor and Destructor
+//  Pointer to Objects – Complex
 
 
 #include <iostream>
 using namespace std;
 
-class BankAccount
+class Complex
 {
-private:
-    float balance;
+    int real, imag;
 
 public:
-    BankAccount(float b)
+    void getData()
     {
-        balance = b;
-        cout << "Account Created" << endl;
+        cout << "Enter real part: ";
+        cin >> real;
+
+        cout << "Enter imaginary part: ";
+        cin >> imag;
     }
 
-    ~BankAccount()
+    void display()
     {
-        cout << "Final Balance: " << balance;
-        cout << "\nAccount Destroyed";
+        cout << "Complex Number: " << real << " + " << imag << "i";
     }
 };
 
 int main()
 {
-    BankAccount b(5000);
+    Complex *ptr;
+
+    ptr = new Complex;
+
+    ptr->getData();
+
+    ptr->display();
+
+    delete ptr;
 
     return 0;
 }
